@@ -1,0 +1,119 @@
+.status-card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Title */
+.status-item h4 {
+  font-size: 11px;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Value */
+.status-item p {
+  font-size: 18px;
+  color: #1a202c;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+@media (max-width: 1024px) {
+  .status-card {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 768px) {
+  .status-card {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .status-item p {
+    font-size: 16px;
+  }
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+.history-btn,
+.download-btn,
+.close-btn {
+  padding: 8px 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.download-btn {
+  display: inline-block;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+.history-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.history-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 90%;
+  max-width: 700px;
+}
+
+.history-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.history-content th,
+.history-content td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+}

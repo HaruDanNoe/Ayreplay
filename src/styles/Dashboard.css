@@ -1,0 +1,339 @@
+.dashboard-container {
+  position: relative;
+  height: 100vh;
+  background: #e8e8e8;
+  overflow: hidden;
+  width: 100%;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 30px 60px;
+  background: #e8e8e8;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+}
+
+.cards-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px 0;
+}
+
+.cards-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cards-container::-webkit-scrollbar-track {
+  background: #e8e8e8;
+}
+
+.cards-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-toggle-btn {
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 19px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  z-index: 900;
+  cursor: pointer;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a202c;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.time-display {
+  font-size: 14px;
+  color: #4a5568;
+  text-align: right;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  grid-template-areas:
+    "time time time announcement announcement announcement announcement announcement announcement announcement announcement announcement"
+    "break break break break calendar calendar calendar holiday holiday holiday holiday holiday"
+    "shift shift shift shift shift shift shift shift shift shift shift shift";
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.time-in-card {
+  grid-area: time;
+}
+
+.announcement-card {
+  grid-area: announcement;
+}
+
+.break-card {
+  grid-area: break;
+}
+
+.calendar-card {
+  grid-area: calendar;
+}
+
+.holiday-card {
+  grid-area: holiday;
+}
+
+.shift-card {
+  grid-area: shift;
+}
+
+.left-column,
+.middle-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.status-row {
+  background: white;
+  border-radius: 8px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.dashboard-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.24);
+}
+
+.dashboard-toast.success {
+  background: #16a34a;
+}
+
+.dashboard-toast.error {
+  background: #dc2626;
+}
+
+.dashboard-toast.info {
+  background: #2563eb;
+}
+
+.dashboard-toast.card-toast {
+  background: #f9fafb;
+  color: #111827;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-columns: 12px 42px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 0;
+  min-width: 260px;
+}
+
+.card-toast-accent {
+  height: 100%;
+  width: 12px;
+}
+
+.card-toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+}
+
+.card-toast-text h4 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.card-toast-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.dashboard-toast.card-toast.time-in .card-toast-accent {
+  background: #22c55e;
+}
+
+.dashboard-toast.card-toast.time-in .card-toast-icon {
+  background: #22c55e;
+}
+
+.dashboard-toast.card-toast.time-out .card-toast-accent {
+  background: #f97316;
+}
+
+.dashboard-toast.card-toast.time-out .card-toast-icon {
+  background: #f97316;
+}
+/* ============================= */
+/* TABLET FIX */
+/* ============================= */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "time time time announcement announcement announcement"
+      "break break break calendar calendar calendar"
+      "holiday holiday holiday shift shift shift";
+  }
+
+  .main-content {
+    padding: 24px 28px;
+  }
+}
+
+/* ============================= */
+/* MOBILE FIX */
+/* ============================= */
+@media (max-width: 768px) {
+
+  /* Stack layout properly */
+  .dashboard-container {
+    height: 100vh;
+  }
+
+  .main-content {
+    padding: 16px;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Make grid single column */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "time"
+      "announcement"
+      "break"
+      "calendar"
+      "holiday"
+      "shift";
+  }
+
+  /* Fix header layout */
+  .header {
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .header-left {
+    width: 100%;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .time-display {
+    text-align: right;
+    font-size: 12px;
+  }
+
+  /* Reduce card padding */
+  .card,
+  .status-row {
+    padding: 18px 15px;
+  }
+
+  .dashboard-toast {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .dashboard-toast.card-toast {
+    grid-template-columns: 10px 38px 1fr;
+    gap: 10px;
+    padding: 10px 10px 10px 0;
+  }
+
+  .card-toast-text h4 {
+    font-size: 22px;
+  }
+
+  .card-toast-text p {
+    font-size: 11px;
+  }
+}
+
+/* Prevent horizontal scroll */
+body {
+  margin: 0;
+  overflow-x: hidden;
+}

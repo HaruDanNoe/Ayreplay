@@ -1,0 +1,42 @@
+.shift-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  grid-column: 1;
+  grid-row: 3;
+  background: white;
+  border-radius: 8px;
+  padding: 25px 20px;
+  box-shadow: 2px 42px 50px 1px rgba(0, 0, 0, 0.3);
+}
+
+.shift-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.time-block h4 {
+  font-size: 10px;
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.time {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.remaining-time {
+  text-align: center;
+  padding: 10px;
+  background: #f3f4f6;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
+}

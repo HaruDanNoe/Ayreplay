@@ -1,0 +1,50 @@
+.break-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.break-card h3 {
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+.break-timer {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  color: #1a202c;
+  margin: 10px 0;
+}
+
+.break-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.break-btn:hover {
+  background: #2563eb;
+}
+
+.break-btn.active {
+  background: #10b981;
+}
+
+.break-btn.active:hover {
+  background: #059669;
+}
